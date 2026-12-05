@@ -1,0 +1,15 @@
+# Keep the deployment repository limited to the study app and the lesson notes
+*
+!.gitignore
+!README.md
+!index.html
+!package.json
+!package-lock.json
+!src.jsx
+!AnswerInput.jsx
+!style.css
+!workbook.css
+!study-data.js
+!vercel.json
+!lezioni/
+!lezioni/*.md
