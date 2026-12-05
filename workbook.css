@@ -167,7 +167,7 @@
 @media(max-width:700px){
  .app aside{display:block;grid-template-columns:none}
  .app aside .nav-rail{display:flex;width:100%;grid-column:1/-1}
- .app aside .nav,.app aside .nav.active{width:auto;min-width:72px;flex:0 0 auto}
+ .app aside .nav,.app aside .nav.active{width:auto;min-width:max-content;flex:0 0 auto;padding:0 14px;gap:8px;font-size:11px}
 }
 .journey-toolbar{display:flex;justify-content:flex-end;margin:15px 0 12px}
 .batch-size-control{display:grid;grid-template-columns:auto auto;align-items:center;gap:9px 12px;padding:10px 12px;border:1px solid var(--border);border-radius:12px;background:var(--surface);box-shadow:var(--soft-shadow)}
