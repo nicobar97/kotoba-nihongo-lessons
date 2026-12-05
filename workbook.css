@@ -161,6 +161,14 @@
 .review-session .card{min-height:300px}
 @media(max-width:950px){.review-welcome{padding:30px}}
 @media(max-width:650px){.review-welcome{min-height:0;padding:24px 20px;margin:16px 0 13px;border-radius:16px}.review-welcome h1{font-size:clamp(27px,7vw,34px);line-height:1.12;letter-spacing:-1.1px;margin:14px 0 10px}.review-welcome>p{font-size:12px;line-height:1.65}.review-summary{margin:19px 0}.review-summary-number{width:45px;height:45px}.review-welcome .welcome-actions{display:grid;grid-template-columns:1fr}.review-welcome .welcome-actions button{justify-content:center}.review-mode-note{padding:14px;gap:10px}.review-session .card{min-height:260px;padding:19px}.review-answer{padding:17px}.review-controls button{justify-content:center;flex:1;font-size:10px;padding:9px 7px}.app aside{grid-template-columns:repeat(4,minmax(0,1fr))}.app .nav{min-width:0;flex:1;padding:7px 2px;font-size:clamp(7px,2.1vw,8px);white-space:nowrap}.app .nav.active{font-size:clamp(7px,2.1vw,8px)}}
+
+/* The mobile nav items live inside a single scroll rail. Clear the older
+   four-column nav grid, which otherwise constrains the rail to one quarter. */
+@media(max-width:700px){
+ .app aside{display:block;grid-template-columns:none}
+ .app aside .nav-rail{display:flex;width:100%;grid-column:1/-1}
+ .app aside .nav,.app aside .nav.active{width:auto;min-width:72px;flex:0 0 auto}
+}
 .journey-toolbar{display:flex;justify-content:flex-end;margin:15px 0 12px}
 .batch-size-control{display:grid;grid-template-columns:auto auto;align-items:center;gap:9px 12px;padding:10px 12px;border:1px solid var(--border);border-radius:12px;background:var(--surface);box-shadow:var(--soft-shadow)}
 .batch-size-control>span{font-size:10px;font-weight:700;color:var(--text)}
