@@ -97,3 +97,48 @@
  .app .answer-input-hint{font-size:10px}
  .app .card-top{font-size:9px}
 }
+
+/* Reading and revision improvements from desktop and small-screen review */
+.lesson-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:2px 0 12px;color:var(--muted);font-size:10px;font-weight:700;letter-spacing:.8px}
+.lesson-tools .outline{font-size:10px;min-height:40px}
+.lesson-toc{display:flex;flex-wrap:wrap;align-items:center;gap:7px;padding:12px 0 16px;margin:0 0 13px;border-bottom:1px solid var(--border)}
+.lesson-toc>span{width:100%;color:var(--muted);font-size:9px;font-weight:700;letter-spacing:1px}
+.lesson-toc button{max-width:100%;padding:7px 10px;border:1px solid var(--border);border-radius:999px;background:var(--surface-2);color:var(--accent-text);font-size:10px;text-align:left;cursor:pointer}
+.lesson-toc button:hover{border-color:var(--accent);background:var(--accent-soft)}
+.note-content{max-width:72ch;margin-inline:auto;font-size:15px;line-height:1.9}
+.note-content h2,.note-content h3,.note-content h4{scroll-margin-top:78px}
+.note-content h2,.note-content h3{padding-bottom:7px;border-bottom:1px solid var(--border)}
+.note-content ul{padding-left:1.4rem;margin:10px 0 20px}
+.note-content li{padding:4px 0 4px 3px;line-height:1.8}
+.note-content li::marker{color:var(--accent)}
+.note-content blockquote{margin:16px 0;padding:12px 16px;border-left:3px solid var(--accent);border-radius:0 10px 10px 0;background:var(--surface-2);color:var(--muted)}
+.note-content hr{border:0;border-top:1px solid var(--border);margin:22px 0}
+.note-content code{padding:2px 5px;border-radius:5px;background:var(--surface-2);font-size:.92em}
+.note-content mark{border-radius:3px;padding:1px 3px;background:var(--accent-soft);color:var(--accent-text)}
+.note-entry{display:flex;align-items:baseline;justify-content:space-between;gap:18px;padding:8px 12px;margin:7px 0!important;border:1px solid var(--border);border-radius:9px;background:var(--surface-2)}
+.note-entry [lang="ja"]{font:500 1.08em 'Noto Sans JP',sans-serif}
+.note-translation{color:var(--muted);text-align:right}
+.note-translation.is-hidden{color:var(--accent-text);font-size:.82em;letter-spacing:.04em}
+.lesson-pagination{display:flex;justify-content:space-between;gap:12px;margin-top:35px;padding-top:18px;border-top:1px solid var(--border)}
+.lesson-pagination button{min-height:44px}
+.lesson-pagination button:disabled{opacity:.42;cursor:not-allowed}
+.lesson-result-count{margin:9px 0 13px;color:var(--muted);font-size:11px}
+.search-clear{width:30px;height:30px;flex:none;border:0;border-radius:50%;background:var(--surface-2);color:var(--muted);font-size:20px;line-height:1;cursor:pointer}
+@media(max-width:650px){
+ .app aside{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;justify-content:initial;padding:7px 8px;min-height:54px}
+ .app aside .nav,.app aside .nav.active{min-width:0;width:100%;padding:7px 2px;flex-direction:column;gap:3px;border-radius:11px;font-size:clamp(8px,2.65vw,10px);line-height:1.05;white-space:normal}
+ .app aside .nav svg{width:17px;height:17px}
+ .practice-welcome{min-height:0;padding:22px 18px;margin:16px 0 13px;border-radius:16px}
+ .practice-welcome h1{font-size:clamp(25px,7vw,29px);line-height:1.12;letter-spacing:-1.1px;margin:12px 0 10px}
+ .practice-welcome p{font-size:12px;line-height:1.6;margin-bottom:15px}
+ .welcome-actions{gap:8px}.welcome-actions button{width:100%;min-height:44px;justify-content:center}
+ .practice-stats{margin-top:12px}
+ .lesson-tools{align-items:flex-start;font-size:9px}.lesson-tools .outline{min-height:42px;padding:8px 10px;font-size:10px;white-space:nowrap}
+ .lesson-paper{padding:20px 16px!important;border-radius:12px!important}
+ .note-content{font-size:15px;line-height:1.85}
+ .note-entry{align-items:flex-start;flex-direction:column;gap:2px;padding:9px 10px}
+ .note-translation{text-align:left}
+ .lesson-pagination{flex-direction:column}.lesson-pagination button{width:100%;justify-content:center}
+ .lesson-toc{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.lesson-toc::-webkit-scrollbar{display:none}.lesson-toc button{flex:none;white-space:nowrap}
+ .lesson-result-count{margin-bottom:10px}
+}
