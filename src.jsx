@@ -1,4 +1,4 @@
-import React,{useMemo,useState}from'react';
+import React,{useEffect,useMemo,useState}from'react';
 import{createRoot}from'react-dom/client';
 import{BookOpen,Layers,Languages,PenLine,Search,ArrowRight,ChevronLeft,Check,X,House,Bookmark,Clock3,Sparkles,Play,Shuffle,CalendarDays,Target,Mic}from'lucide-react';
 import{AnimatePresence,LazyMotion,MotionConfig,domAnimation}from'motion/react';
@@ -33,6 +33,7 @@ function readProgress(){
 }
 function App(){
  const[section,S]=useState('La mia pratica'),[mode,M]=useState(false),[idx,I]=useState(0),[show,A]=useState(false),[filter,F]=useState('Tutto'),[query,Q]=useState(''),[lesson,L]=useState(null),[draft,D]=useState(''),[submitted,Sub]=useState(false),[theme,T]=useState(()=>readStorage('kotoba-theme','light')),[progress,P]=useState(readProgress),[sessionDeck,Deck]=useState([]);
+ useEffect(()=>{const canvas={light:'#f4f4ef',dark:'#18171b',dim:'#000000'}[theme]||'#f4f4ef';document.documentElement.style.backgroundColor=canvas;document.body.style.backgroundColor=canvas;document.querySelector('meta[name="theme-color"]')?.setAttribute('content',canvas)},[theme]);
  const menu=[['La mia pratica',House],['Argomenti',Layers],['Lezioni',Bookmark]];
  const subset=useMemo(()=>cards.filter(c=>(filter==='Tutto'||c.type===filter)&&(!query||`${c.jp} ${c.reading} ${c.it}`.toLowerCase().includes(query.toLowerCase()))),[filter,query]);
  const deck=mode?sessionDeck:subset;
