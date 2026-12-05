@@ -168,6 +168,7 @@
  .app aside{display:block;grid-template-columns:none}
  .app aside .nav-rail{display:flex;width:100%;grid-column:1/-1}
  .app aside .nav,.app aside .nav.active{width:auto;min-width:max-content;flex:0 0 auto;height:44px;padding:0 17px;gap:9px;font-size:11px}
+ .app aside .nav.active{background:color-mix(in srgb,var(--accent) 25%,var(--surface));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 42%,transparent)}
 }
 .journey-toolbar{display:flex;justify-content:flex-end;margin:15px 0 12px}
 .batch-size-control{display:grid;grid-template-columns:auto auto;align-items:center;gap:9px 12px;padding:10px 12px;border:1px solid var(--border);border-radius:12px;background:var(--surface);box-shadow:var(--soft-shadow)}
