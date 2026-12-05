@@ -13,11 +13,13 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
 /* On phones, keep the primary navigation in a native, touch-scrollable tab rail. */
 @media(max-width:700px){
-  .app{display:block;min-height:100dvh;padding-bottom:calc(68px + env(safe-area-inset-bottom))}
-  .app aside{box-sizing:border-box;width:100%;height:calc(64px + env(safe-area-inset-bottom));position:fixed;inset:auto 0 0;z-index:20;display:flex;flex-flow:row nowrap;align-items:flex-start;justify-content:flex-start;gap:4px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;touch-action:pan-x;scrollbar-width:none;border-right:0;border-top:1px solid var(--border);background:var(--sidebar)}
-  .app aside::-webkit-scrollbar{display:none}
+  .app{display:block;min-height:100dvh;padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+  .app aside{box-sizing:border-box;width:100%;height:calc(68px + env(safe-area-inset-bottom));position:fixed;inset:auto 0 0;z-index:20;display:flex;flex-flow:row nowrap;align-items:stretch;justify-content:flex-start;gap:4px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));overflow:hidden;border-right:0;border-top:1px solid var(--border);background:var(--sidebar)}
   .app aside .brand,.app aside .nav-label,.app aside .side-bottom{display:none}
-  .app aside .nav{box-sizing:border-box;flex:0 0 auto;width:auto;min-width:76px;height:44px;justify-content:center;gap:6px;margin:0;padding:0 11px;border-radius:11px;white-space:nowrap;font-size:10px;line-height:1}
+  .app aside .nav-rail{box-sizing:border-box;display:flex;flex:1 1 auto;flex-flow:row nowrap;align-items:stretch;gap:4px;min-width:0;width:0;height:100%;overflow-x:scroll;overflow-y:hidden;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;touch-action:pan-x;scrollbar-width:none;scroll-snap-type:x proximity}
+  .app aside .nav-rail::-webkit-scrollbar{display:none}
+  .app aside .nav{box-sizing:border-box;flex:0 0 auto;width:auto;min-width:76px;height:44px;justify-content:center;gap:6px;margin:0;padding:0 11px;border-radius:11px;white-space:nowrap;font-size:10px;line-height:1;scroll-snap-align:start}
+  .app aside .nav-settings{box-sizing:border-box;flex:0 0 82px;width:82px;height:44px;justify-content:center;gap:6px;margin:0;padding:0 7px;border-left:1px solid var(--border);border-radius:0 10px 10px 0;white-space:nowrap;font-size:10px}
   .app aside .nav svg{flex:none;width:16px;height:16px}
   .app aside .nav.active{background:var(--accent-soft);color:var(--accent-text)}
   .app main{margin-left:0;width:100%;padding:0 15px 25px}
