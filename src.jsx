@@ -5,6 +5,7 @@ import AnswerInput from './AnswerInput.jsx';
 import{cards,lessons}from'./study-data.js';
 import'./style.css';
 import'./workbook.css';
+import'./theme-palette.css';
 
 const notes=import.meta.glob('./lezioni/*.md',{query:'?raw',import:'default',eager:true});
 const sectionType={Grammar:'grammatica',Vocabulary:'vocabolario','Kanji & Kana':'kanji','Verbs & Adjectives':'verbi'};

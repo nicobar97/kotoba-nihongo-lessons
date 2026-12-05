@@ -9,7 +9,10 @@
 !AnswerInput.jsx
 !style.css
 !workbook.css
+!theme-palette.css
 !study-data.js
 !vercel.json
 !lezioni/
 !lezioni/*.md
+.vercel
+.env*
