@@ -3,6 +3,7 @@
 !.gitignore
 !README.md
 !index.html
+!favicon.svg
 !package.json
 !package-lock.json
 !src.jsx
