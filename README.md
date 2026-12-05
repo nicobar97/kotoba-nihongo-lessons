@@ -18,7 +18,7 @@ npm run build
 npm run preview
 ```
 
-La build statica è in `dist/`. Su Vercel selezionare **Vite** (o Other), comando build `npm run build`, directory output `dist`; non serve un server applicativo. Railway può servire la stessa cartella statica con un servizio statico o un server HTTP configurato. La navigazione è client-side e non richiede regole di rewrite.
+La build statica è in `dist/`. Su Vercel selezionare **Vite**, comando build `npm run build`, directory output `dist`; non serve un server applicativo. Il repository GitHub è collegato a Vercel: i push su `main` attivano una nuova build di produzione. Tutti gli URL di deploy richiedono l'accesso Vercel del progetto.
 
 ## Materiale
 
