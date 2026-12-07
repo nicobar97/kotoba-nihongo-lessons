@@ -14,11 +14,12 @@ Vite stampa l'indirizzo locale (di default http://localhost:5173).
 ## Build e deploy
 
 ```sh
+npm run typecheck
 npm run build
 npm run preview
 ```
 
-La build statica è in `dist/`. Su Vercel selezionare **Vite**, comando build `npm run build`, directory output `dist`; non serve un server applicativo. Il repository GitHub è collegato a Vercel: i push su `main` attivano una nuova build di produzione. Tutti gli URL di deploy richiedono l'accesso Vercel del progetto.
+Il progetto è scritto in TypeScript strict e la build esegue il controllo dei tipi prima di generare gli asset statici in `dist/`. Su Vercel selezionare **Vite**, comando build `npm run build`, directory output `dist`; non serve un server applicativo. Il repository GitHub è collegato a Vercel: i push su `main` attivano una nuova build di produzione. Tutti gli URL di deploy richiedono l'accesso Vercel del progetto.
 
 ## Test E2E
 
@@ -30,4 +31,4 @@ La suite usa Chrome installato, avvia Vite sulla porta 4173 e controlla i flussi
 
 ## Materiale
 
-`study-data.js` contiene il modello dati curato a partire dalle schede di grammatica, vocabolario, kanji e verbi. Gli appunti completi delle lezioni vengono inclusi nella build e consultati dalla sezione Lezioni. I gruppi seguono l’ordine della prima lezione in cui compare ogni scheda, con etichette relative di difficoltà. Le lezioni 15 e 26 sono checkpoint di esercizi senza nuovi contenuti. Progressi e sessione restano nel browser corrente; da **Impostazioni → Esporta / importa dati** si possono trasferire con un codice Base64 non cifrato o azzerare il percorso.
+`study-data.ts` contiene le schede e i metadati delle lezioni, tipizzati in `domain.ts`. `curriculum.ts` associa le schede alle lezioni e alle fasi di apprendimento. Gli appunti completi vengono inclusi nella build e consultati dalla sezione Lezioni. I gruppi seguono l’ordine della prima lezione in cui compare ogni scheda, con etichette relative di difficoltà. Le lezioni 15 e 26 sono checkpoint di esercizi senza nuovi contenuti. Progressi e sessione restano nel browser corrente; da **Impostazioni → Esporta / importa dati** si possono trasferire con un codice Base64 non cifrato o azzerare il percorso.
