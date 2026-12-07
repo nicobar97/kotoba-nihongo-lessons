@@ -170,6 +170,11 @@
  .app aside .nav,.app aside .nav.active{width:auto;min-width:max-content;flex:0 0 auto;height:44px;padding:0 17px;gap:9px;font-size:11px}
  .app aside .nav.active{background:color-mix(in srgb,var(--accent) 25%,var(--surface));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 42%,transparent)}
 }
+/* Keep the mobile rail swipeable without exposing Safari's persistent scrollbar. */
+@media(max-width:700px){
+ .app aside .nav-rail{padding-right:10px;scrollbar-width:none;scrollbar-color:transparent transparent;scroll-padding-inline:10px}
+ .app aside .nav-rail::-webkit-scrollbar{display:none;width:0;height:0}
+}
 .journey-toolbar{display:flex;justify-content:flex-end;margin:15px 0 12px}
 .batch-size-control{display:grid;grid-template-columns:auto auto;align-items:center;gap:9px 12px;padding:10px 12px;border:1px solid var(--border);border-radius:12px;background:var(--surface);box-shadow:var(--soft-shadow)}
 .batch-size-control>span{font-size:10px;font-weight:700;color:var(--text)}
