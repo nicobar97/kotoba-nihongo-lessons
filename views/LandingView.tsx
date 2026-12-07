@@ -134,12 +134,12 @@ function ExercisePreview() {
   );
 }
 
-interface LandingPageProps {
+interface LandingViewProps {
   theme: string;
   palette: string;
 }
 
-export default function LandingPage({ theme, palette }: LandingPageProps) {
+export default function LandingView({ theme, palette }: LandingViewProps) {
   return (
     <div
       className="app portfolio-shell"

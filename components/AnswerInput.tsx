@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Check, Keyboard, Mic, MicOff, Send } from "lucide-react";
 import type { FormEvent } from "react";
-import type { ExerciseChoice } from "./domain";
+import type { ExerciseChoice } from "../logic/answers";
 
 interface SpeechAlternative {
   transcript: string;

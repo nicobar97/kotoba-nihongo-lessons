@@ -1,4 +1,8 @@
-import type { LearningCardMeta, LearningStage, StudyCard } from "./domain";
+import type {
+  LearningCardMeta,
+  LearningStage,
+  StudyCard,
+} from "../data/domain";
 
 // Relative progression inferred from the lesson notes. Checkpoint lessons 15 and 26
 // contain practice only and therefore do not create new content bands.
