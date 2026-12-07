@@ -33,15 +33,15 @@ test.beforeEach(async ({ page }) => {
   await startFresh(page);
 });
 
-test('shows the portfolio landing and its interactive study preview', async ({ page }) => {
+test('uses the dedicated Home route and keeps project information in settings', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByRole('heading', { name: /Studia le basi del giapponese/ })).toBeVisible();
-  await page.getByRole('tab', { name: 'Esercitati' }).click();
-  await page.getByRole('button', { name: 'おはようございます' }).click();
-  await expect(page.getByText('Giusto.', { exact: true })).toBeVisible();
-  await page.getByRole('link', { name: 'Home' }).click();
-  await expect(page).toHaveURL(/\/home$/);
+  await expect(page.getByRole('heading', { name: /Comincia con こんにちは/ })).toBeVisible();
+  await expect(page.locator('.landing-demo')).toHaveCount(2);
   await page.getByRole('link', { name: 'Apri il quaderno' }).click();
+  await expect(page).toHaveURL(/\/study$/);
+  await page.getByRole('button', { name: 'Home', exact: true }).click();
+  await expect(page).toHaveURL(/\/home$/);
+  await page.getByRole('link', { name: 'Apri Kotoba' }).click();
   await expect(page).toHaveURL(/\/study$/);
   await page.getByRole('button', { name: 'Impostazioni' }).click();
   await page.getByRole('button', { name: 'Il progetto' }).click();
@@ -81,7 +81,7 @@ test('restores the current study item after a page refresh', async ({ page }) =>
 
 test('keeps an unlearned card and removes it from the group once learned', async ({ page }) => {
   await createGroup(page);
-  const firstJapanese = await page.locator('.review-answer strong').innerText();
+  const firstKey = await page.evaluate(() => JSON.parse(localStorage.getItem('kotoba-learning-v1')).deck[0]);
   await moveToExercise(page);
 
   await page.getByRole('button', { name: 'Non la ricordo ancora' }).click();
@@ -89,19 +89,40 @@ test('keeps an unlearned card and removes it from the group once learned', async
   await expect(page.getByText(/^DOMANDA 02 \/ 05/)).toBeVisible();
   await page.getByRole('button', { name: 'Studia' }).click();
   await expect(page.locator('.journey-item')).toHaveCount(5);
-  await expect.poll(() => page.locator('.journey-item-copy b').evaluateAll((nodes, japanese) => nodes.filter(node => node.textContent === japanese).length, firstJapanese)).toBe(1);
+  await expect.poll(() => page.evaluate((key) => JSON.parse(localStorage.getItem('kotoba-learning-v1')).deck.includes(key), firstKey)).toBe(true);
 
   await page.getByRole('button', { name: 'Esercitati' }).click();
   await page.getByRole('button', { name: 'Continua l’esercitazione' }).click();
   await page.locator('.answer-choice[data-correct="true"]').click();
   const learnedKey = await page.evaluate(() => JSON.parse(localStorage.getItem('kotoba-learning-v1')).deck[1]);
   await page.getByRole('button', { name: 'Imparata' }).click();
-  await expect(page.getByText(/^DOMANDA 02 \/ 04/)).toBeVisible();
+  await expect(page.getByText(/^DOMANDA 03 \/ 05/)).toBeVisible();
   await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('kotoba-learning-v1')).deck))
     .not.toContain(learnedKey);
   await page.getByRole('button', { name: 'Studia' }).click();
   await expect(page.locator('.journey-item')).toHaveCount(4);
-  await expect.poll(() => page.locator('.journey-item-copy b').evaluateAll((nodes, japanese) => nodes.filter(node => node.textContent === japanese).length, firstJapanese)).toBe(1);
+  await expect.poll(() => page.evaluate((key) => JSON.parse(localStorage.getItem('kotoba-learning-v1')).deck.includes(key), firstKey)).toBe(true);
+});
+
+test('keeps the exercise count steady and completes the first group', async ({ page }) => {
+  await createGroup(page);
+  await moveToExercise(page);
+
+  for (let index = 0; index < 5; index += 1) {
+    await expect(page.getByText(new RegExp(`^DOMANDA 0${index + 1} \/ 05`))).toBeVisible();
+    await page.locator('.answer-choice[data-correct="true"]').click();
+    await page.getByRole('button', { name: 'Imparata' }).click();
+    if (index === 0) {
+      await expect(page.getByText(/^DOMANDA 02 \/ 05/)).toBeVisible();
+      await page.reload();
+      await expect(page).toHaveURL(/\/exercise\/session$/);
+      await expect(page.getByText(/^DOMANDA 02 \/ 05/)).toBeVisible();
+    }
+  }
+
+  await expect(page).toHaveURL(/\/study$/);
+  await expect(page.getByRole('heading', { name: 'Hai finito il gruppo.' })).toBeVisible();
+  await expect.poll(() => page.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('kotoba-progress-v2') || '{}')).length)).toBe(5);
 });
 
 test('exports and imports the current session as Base64', async ({ page }) => {
@@ -138,7 +159,7 @@ test('resets the learning journey after confirmation and preserves practice size
   await moveToExercise(page);
   await page.locator('.answer-choice[data-correct="true"]').click();
   await page.getByRole('button', { name: 'Imparata' }).click();
-  await expect(page.getByText(/^DOMANDA 01 \/ 04/)).toBeVisible();
+  await expect(page.getByText(/^DOMANDA 02 \/ 05/)).toBeVisible();
   await expect.poll(() => page.evaluate(() => localStorage.getItem('kotoba-learning-v1'))).not.toBeNull();
   await expect.poll(() => page.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('kotoba-progress-v2') || '{}')).length)).toBe(1);
   await page.getByRole('button', { name: 'Impostazioni' }).click();
