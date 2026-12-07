@@ -52,8 +52,8 @@ export default function LandingPage({ theme, palette }) {
     <header className="portfolio-nav">
       <a className="portfolio-brand" href="#inizio" aria-label="Kotoba, inizio pagina"><span>言</span><b>Kotoba</b></a>
       <nav aria-label="Navigazione landing">
+        <Link className="landing-home-link" to="/home" aria-current="page">Home</Link>
         <a href="#come-funziona">Come funziona</a>
-        <a href="#perche">Perché Kotoba</a>
         <a href="https://github.com/nicobar97/nihongo-lesson-review" target="_blank" rel="noreferrer">GitHub <Code2 size={14}/></a>
         <Link className="landing-nav-cta" to="/study">Apri Kotoba <ArrowRight size={15}/></Link>
       </nav>
@@ -62,31 +62,20 @@ export default function LandingPage({ theme, palette }) {
     <main className="portfolio-main" id="inizio">
       <section className="portfolio-hero">
         <div className="portfolio-hero-copy">
-          <span className="portfolio-kicker">UN PROGETTO PERSONALE · GIAPPONESE</span>
-          <h1>Ho messo i miei appunti di giapponese in un sito che posso usare ogni settimana.</h1>
-          <p>Studio giapponese con lezioni su Preply. Per ripassare tra una lezione e l’altra ho costruito Kotoba: un quaderno digitale con le schede dei miei appunti, aperto a chi vuole partire dalle basi.</p>
+          <span className="portfolio-kicker">UN QUADERNO DIGITALE DI GIAPPONESE</span>
+          <h1>Studia le basi del giapponese, una scheda alla volta.</h1>
+          <p>Kotoba raccoglie appunti, parole e grammatica in un percorso da leggere e ripassare. Puoi provare qui le due modalità e poi aprire il quaderno.</p>
           <div className="portfolio-actions">
             <Link className="primary" to="/study"><BookOpen size={16}/> Apri il quaderno <ArrowRight size={16}/></Link>
             <a className="outline" href="https://github.com/nicobar97/nihongo-lesson-review" target="_blank" rel="noreferrer"><Code2 size={15}/> Vedi il codice</a>
           </div>
-          <a className="portfolio-scroll" href="#perche">Scopri com’è nato <ArrowDown size={14}/></a>
+          <a className="portfolio-scroll" href="#come-funziona">Come funziona <ArrowDown size={14}/></a>
         </div>
         <LivePreview/>
       </section>
 
-      <section className="portfolio-story" id="perche">
-        <div className="portfolio-section-label"><span>01</span> DA DOVE PARTE</div>
-        <div className="portfolio-story-copy">
-          <h2>Le lezioni sono il punto di partenza. Il sito è il modo in cui le ripasso.</h2>
-          <div>
-            <p>Dopo le lezioni su Preply aggiornavo i miei appunti. Volevo poter riprendere le parole e la grammatica senza cercare ogni volta nei file, così ho trasformato quelle note in una piccola web app.</p>
-            <p>Mi piace il Giappone e mi piace costruire software. Kotoba tiene insieme le due cose: è nato per me, ma può essere utile anche a chi sta imparando le prime basi.</p>
-          </div>
-        </div>
-      </section>
-
       <section className="portfolio-how" id="come-funziona">
-        <div className="portfolio-section-label"><span>02</span> COME FUNZIONA</div>
+        <div className="portfolio-section-label"><span>01</span> COME FUNZIONA</div>
         <div className="portfolio-how-heading"><h2>Prima studi. Poi provi a ricordare.</h2><p>Un gruppo piccolo, sempre con le schede che hai appena visto.</p></div>
         <div className="portfolio-steps">
           <article className="portfolio-step">
@@ -108,7 +97,7 @@ export default function LandingPage({ theme, palette }) {
         <a className="primary" href="https://github.com/nicobar97/nihongo-lesson-review" target="_blank" rel="noreferrer"><Code2 size={16}/> Apri il repository <ArrowRight size={16}/></a>
       </section>
 
-      <footer className="portfolio-footer"><a className="portfolio-brand" href="#inizio"><span>言</span><b>Kotoba</b></a><span>Un progetto personale di Nicolò Bartelucci</span><Link to="/study">Entra nel quaderno <ArrowRight size={14}/></Link></footer>
+      <footer className="portfolio-footer"><a className="portfolio-brand" href="#inizio"><span>言</span><b>Kotoba</b></a><Link to="/study">Entra nel quaderno <ArrowRight size={14}/></Link></footer>
     </main>
   </div>;
 }

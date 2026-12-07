@@ -35,12 +35,18 @@ test.beforeEach(async ({ page }) => {
 
 test('shows the portfolio landing and its interactive study preview', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByRole('heading', { name: /Ho messo i miei appunti di giapponese/ })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /Studia le basi del giapponese/ })).toBeVisible();
   await page.getByRole('tab', { name: 'Esercitati' }).click();
   await page.getByRole('button', { name: 'おはようございます' }).click();
   await expect(page.getByText('Giusto.', { exact: true })).toBeVisible();
+  await page.getByRole('link', { name: 'Home' }).click();
+  await expect(page).toHaveURL(/\/home$/);
   await page.getByRole('link', { name: 'Apri il quaderno' }).click();
   await expect(page).toHaveURL(/\/study$/);
+  await page.getByRole('button', { name: 'Impostazioni' }).click();
+  await page.getByRole('button', { name: 'Il progetto' }).click();
+  await expect(page).toHaveURL(/\/settings\/about$/);
+  await expect(page.getByRole('heading', { name: 'Da dove nasce Kotoba' })).toBeVisible();
 });
 
 test('proposes cards in lesson order and moves the group into exercise', async ({ page }) => {
@@ -83,7 +89,7 @@ test('keeps an unlearned card and removes it from the group once learned', async
   await expect(page.getByText(/^DOMANDA 02 \/ 05/)).toBeVisible();
   await page.getByRole('button', { name: 'Studia' }).click();
   await expect(page.locator('.journey-item')).toHaveCount(5);
-  await expect(page.locator('.journey-item').filter({ hasText: firstJapanese })).toHaveCount(1);
+  await expect.poll(() => page.locator('.journey-item-copy b').evaluateAll((nodes, japanese) => nodes.filter(node => node.textContent === japanese).length, firstJapanese)).toBe(1);
 
   await page.getByRole('button', { name: 'Esercitati' }).click();
   await page.getByRole('button', { name: 'Continua l’esercitazione' }).click();
@@ -95,7 +101,7 @@ test('keeps an unlearned card and removes it from the group once learned', async
     .not.toContain(learnedKey);
   await page.getByRole('button', { name: 'Studia' }).click();
   await expect(page.locator('.journey-item')).toHaveCount(4);
-  await expect(page.locator('.journey-item').filter({ hasText: firstJapanese })).toHaveCount(1);
+  await expect.poll(() => page.locator('.journey-item-copy b').evaluateAll((nodes, japanese) => nodes.filter(node => node.textContent === japanese).length, firstJapanese)).toBe(1);
 });
 
 test('exports and imports the current session as Base64', async ({ page }) => {
