@@ -163,7 +163,7 @@ export default function LandingView({ theme, palette }: LandingViewProps) {
           </a>
           <a href="#come-funziona">Come funziona</a>
           <a
-            href="https://github.com/nicobar97/nihongo-lesson-review"
+            href="https://github.com/nicobar97/kotoba-nihongo-lessons"
             target="_blank"
             rel="noreferrer"
           >
@@ -192,7 +192,7 @@ export default function LandingView({ theme, palette }: LandingViewProps) {
               </Link>
               <a
                 className="outline"
-                href="https://github.com/nicobar97/nihongo-lesson-review"
+                href="https://github.com/nicobar97/kotoba-nihongo-lessons"
                 target="_blank"
                 rel="noreferrer"
               >
@@ -266,7 +266,7 @@ export default function LandingView({ theme, palette }: LandingViewProps) {
           </div>
           <a
             className="primary"
-            href="https://github.com/nicobar97/nihongo-lesson-review"
+            href="https://github.com/nicobar97/kotoba-nihongo-lessons"
             target="_blank"
             rel="noreferrer"
           >
