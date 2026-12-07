@@ -12,6 +12,10 @@
 !workbook.css
 !theme-palette.css
 !study-data.js
+!curriculum.js
+!playwright.config.js
+!e2e/
+!e2e/*.js
 !vercel.json
 !lezioni/
 !lezioni/*.md
