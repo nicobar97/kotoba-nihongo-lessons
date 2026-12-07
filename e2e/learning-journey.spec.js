@@ -41,7 +41,7 @@ test('uses the dedicated Home route and keeps project information in settings', 
   await expect(page).toHaveURL(/\/study$/);
   await page.getByRole('button', { name: 'Home', exact: true }).click();
   await expect(page).toHaveURL(/\/home$/);
-  await page.getByRole('link', { name: 'Apri Kotoba' }).click();
+  await page.locator('.landing-nav-cta').click();
   await expect(page).toHaveURL(/\/study$/);
   await page.getByRole('button', { name: 'Impostazioni' }).click();
   await page.getByRole('button', { name: 'Il progetto' }).click();

@@ -25,3 +25,8 @@
 .portfolio-exercise-showcase .landing-demo{justify-self:end}
 @media(max-width:900px){.portfolio-hero::before{top:26%;right:12px;width:95%;height:67%}.portfolio-exercise-showcase{grid-template-columns:1fr;gap:24px;padding:46px 0 54px}.portfolio-exercise-copy{max-width:700px}.portfolio-exercise-showcase .landing-demo{justify-self:start;max-width:600px}}
 @media(max-width:650px){.portfolio-hero::before{top:34%;right:12px;width:calc(100% - 24px);height:61%}.landing-demo-question{min-height:39px;margin:8px 0 16px;font-size:24px}.portfolio-exercise-showcase{gap:20px;padding:37px 0 42px}.portfolio-exercise-copy h2{font-size:26px}}
+.portfolio-footer{gap:12px;margin-top:4px;padding:15px 2px 0;color:var(--muted);font-size:10px}
+.portfolio-footer .portfolio-brand{gap:8px}
+.portfolio-footer .portfolio-brand>span{width:28px;height:28px;border-radius:8px;font-size:14px}
+.portfolio-footer .portfolio-brand>b{font-size:15px}
+@media(max-width:650px){.portfolio-shell .portfolio-nav{gap:10px}.portfolio-nav .portfolio-brand>b{display:none}.portfolio-nav nav{gap:12px}.portfolio-nav nav>a.landing-home-link{display:none}.portfolio-nav nav>a.landing-study-link,.portfolio-nav nav>a.landing-exercise-link{display:inline-flex;align-items:center;color:var(--muted);font-size:10px;font-weight:700;text-decoration:none}.landing-nav-cta-full{display:none}}

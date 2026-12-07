@@ -51,14 +51,14 @@ function ExercisePreview() {
 export default function LandingPage({ theme, palette }) {
   return <div className="app portfolio-shell" data-theme={theme} data-palette={palette}>
     <header className="portfolio-nav">
-      <a className="portfolio-brand" href="#inizio" aria-label="Kotoba, inizio pagina"><span>言</span><b>Kotoba</b></a>
+      <a className="portfolio-brand" href="#inizio" aria-label="Kotoba, home"><span>言</span><b>Kotoba</b></a>
       <nav aria-label="Navigazione landing">
         <Link className="landing-home-link" to="/home" aria-current="page">Home</Link>
-        <a href="#studio-preview">Studio</a>
-        <a href="#exercise-preview">Esercitati</a>
+        <a className="landing-study-link" href="#studio-preview">Studio</a>
+        <a className="landing-exercise-link" href="#exercise-preview">Esercitati</a>
         <a href="#come-funziona">Come funziona</a>
         <a href="https://github.com/nicobar97/nihongo-lesson-review" target="_blank" rel="noreferrer">GitHub <Code2 size={14}/></a>
-        <Link className="landing-nav-cta" to="/study">Apri Kotoba <ArrowRight size={15}/></Link>
+        <Link className="landing-nav-cta" to="/study">Apri <span className="landing-nav-cta-full">Kotoba</span><ArrowRight size={15}/></Link>
       </nav>
     </header>
 
