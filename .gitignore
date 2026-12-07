@@ -2,6 +2,8 @@
 *
 !.gitignore
 !AGENTS.md
+!LandingPage.jsx
+!landing.css
 !README.md
 !index.html
 !favicon.svg

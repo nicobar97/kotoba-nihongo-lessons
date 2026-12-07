@@ -5,11 +5,13 @@ import{BookOpen,PenLine,Search,ArrowRight,ChevronLeft,Check,X,Bookmark,Play,Shuf
 import{AnimatePresence,LazyMotion,MotionConfig,domAnimation}from'motion/react';
 import*as m from'motion/react-m';
 import AnswerInput from './AnswerInput.jsx';
+import LandingPage from './LandingPage.jsx';
 import{cards,lessons}from'./study-data.js';
 import{annotateLearningCards,learningStages}from'./curriculum.js';
 import'./style.css';
 import'./workbook.css';
 import'./theme-palette.css';
+import'./landing.css';
 
 const notes=import.meta.glob('./lezioni/*.md',{query:'?raw',import:'default',eager:true});
 const learningMeta=annotateLearningCards(cards,notes);
@@ -31,7 +33,7 @@ cards.forEach(card=>{const base=`${card.type}|${card.source}|${card.jp}`,ordinal
 function progressKey(card){return cardKeys.get(card)}
 function readSession(){try{return JSON.parse(readStorage('kotoba-session-v1','null'))}catch{return null}}
 function readLearning(){try{return JSON.parse(readStorage('kotoba-learning-v1','null'))}catch{return null}}
-const appRoutes=[['/','Studia'],['/study','Studia'],['/exercise','Esercitati'],['/topics','Argomenti'],['/lessons','Lezioni'],['/settings','Impostazioni'],['/settings/themes','Impostazioni'],['/settings/data','Impostazioni']];
+const appRoutes=[['/','Home'],['/study','Studia'],['/exercise','Esercitati'],['/topics','Argomenti'],['/lessons','Lezioni'],['/settings','Impostazioni'],['/settings/themes','Impostazioni'],['/settings/data','Impostazioni']];
 function readProgress(){
  try{const current=JSON.parse(readStorage('kotoba-progress-v2','null'));if(current&&typeof current==='object')return Object.fromEntries(Object.entries(current).map(([key,value])=>[key,{...value,learned:value.learned??!!value.known}]))}catch{}
  let legacy={};try{legacy=JSON.parse(readStorage('kotoba-progress','{}'))||{}}catch{}
@@ -47,7 +49,7 @@ function App(){
  function Q(value){const next=new URLSearchParams(searchParams);if(value)next.set('q',value);else next.delete('q');setSearchParams(next,{replace:true})}
  function selectTopic(value){const next=new URLSearchParams(searchParams);if(value)next.set('topic',value);else next.delete('topic');next.delete('q');setSearchParams(next)}
  const route=location.pathname;
- useEffect(()=>{const lessonMatch=matchPath({path:'/lessons/:lessonId',end:true},route);if(route==='/'||route==='/review'){navigate('/study',{replace:true});return}if(route==='/session'){navigate(phase==='study'?'/study/session':'/exercise/session',{replace:true});return}if(route==='/review/session'){navigate('/study/session',{replace:true});return}if(route==='/exercise/session'){ReviewMode(false);M(true);S('Esercitati');SettingsOpen(false);L(null);if(!sessionDeck.length){navigate('/exercise',{replace:true});return}if(phase!=='exercise'){navigate('/study/session',{replace:true});return}return}if(route==='/study/session'){M(false);ReviewMode(true);S('Studia');SettingsOpen(false);L(null);if(!reviewDeck.length){navigate('/study',{replace:true});return}return}ReviewMode(false);M(false);if(lessonMatch){const found=lessons.find(item=>String(item.n)===lessonMatch.params.lessonId);if(found){S('Lezioni');L(found);SettingsOpen(false);return}navigate('/lessons',{replace:true});return}L(null);const mapped=appRoutes.find(([path])=>path===route);if(!mapped){navigate('/study',{replace:true});return}S(mapped[1]);const isSettings=route.startsWith('/settings');SettingsOpen(isSettings);SettingsPage(route==='/settings/themes'?'themes':route==='/settings/data'?'data':'menu')},[route,navigate,phase,sessionDeck.length,reviewDeck.length]);
+ useEffect(()=>{const lessonMatch=matchPath({path:'/lessons/:lessonId',end:true},route);if(route==='/'){M(false);ReviewMode(false);S('Home');SettingsOpen(false);L(null);return}if(route==='/review'){navigate('/study',{replace:true});return}if(route==='/session'){navigate(phase==='study'?'/study/session':'/exercise/session',{replace:true});return}if(route==='/review/session'){navigate('/study/session',{replace:true});return}if(route==='/exercise/session'){ReviewMode(false);M(true);S('Esercitati');SettingsOpen(false);L(null);if(!sessionDeck.length){navigate('/exercise',{replace:true});return}if(phase!=='exercise'){navigate('/study/session',{replace:true});return}return}if(route==='/study/session'){M(false);ReviewMode(true);S('Studia');SettingsOpen(false);L(null);if(!reviewDeck.length){navigate('/study',{replace:true});return}return}ReviewMode(false);M(false);if(lessonMatch){const found=lessons.find(item=>String(item.n)===lessonMatch.params.lessonId);if(found){S('Lezioni');L(found);SettingsOpen(false);return}navigate('/lessons',{replace:true});return}L(null);const mapped=appRoutes.find(([path])=>path===route);if(!mapped){navigate('/study',{replace:true});return}S(mapped[1]);const isSettings=route.startsWith('/settings');SettingsOpen(isSettings);SettingsPage(route==='/settings/themes'?'themes':route==='/settings/data'?'data':'menu')},[route,navigate,phase,sessionDeck.length,reviewDeck.length]);
  useEffect(()=>{const timer=window.setTimeout(()=>document.querySelector('.nav[aria-current="page"]')?.scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'}),30);return()=>window.clearTimeout(timer)},[route]);
  useEffect(()=>{const keys=reviewDeck.map(progressKey);const saved={deck:keys,phase,studyIndex:reviewIdx,exerciseIndex:idx,batchSize,updatedAt:Date.now()};writeStorage('kotoba-learning-v1',JSON.stringify(saved));writeStorage('kotoba-review-v1',JSON.stringify({deck:keys,idx:reviewIdx,updatedAt:Date.now(),completed:phase==='complete'}));writeStorage('kotoba-session-v1',JSON.stringify({deck:keys,idx,category:'Tutto',show,draft,submitted,updatedAt:Date.now(),completed:phase==='complete'}))},[reviewDeck,phase,reviewIdx,idx,batchSize,show,draft,submitted]);
  useEffect(()=>{writeStorage('kotoba-batch-size',String(batchSize))},[batchSize]);
@@ -110,8 +112,9 @@ function App(){
  const screenMotion={initial:{opacity:0,y:10},animate:{opacity:1,y:0},exit:{opacity:0,y:-6},transition:{duration:.2,ease:'easeOut'}};
  const listMotion={hidden:{opacity:0},show:{opacity:1,transition:{staggerChildren:.045,delayChildren:.025}}};
  const itemMotion={hidden:{opacity:0,y:8},show:{opacity:1,y:0,transition:{duration:.2,ease:'easeOut'}}};
+ if(route==='/')return <LandingPage theme={theme} palette={palette}/>;
  return <div className="app" data-theme={theme} data-palette={palette}>
-  <aside><div className="brand"><div className="logo">言</div><div><b>kotoba</b><small>GIAPPONESE · APPUNTI</small></div></div><div className="nav-label">MENU</div><div className="nav-rail" aria-label="Navigazione principale">{menu.map(item=>renderNavItem(item))}</div></aside>
+  <aside><button className="brand" type="button" aria-label="Torna alla home di Kotoba" onClick={()=>navigate('/')}><div className="logo">言</div><div><b>kotoba</b><small>GIAPPONESE · APPUNTI</small></div></button><div className="nav-label">MENU</div><div className="nav-rail" aria-label="Navigazione principale">{menu.map(item=>renderNavItem(item))}</div></aside>
   <main><header><div className="crumb">KOTOBA <span> / </span>{mode?'ESERCITAZIONE':reviewMode?'STUDIO':lesson?'APPUNTI · LEZIONE '+lesson.n:section.toUpperCase()}</div><div className="head-right"><div className="avatar">日</div></div></header>
 
    <AnimatePresence mode="wait" initial={false}><m.div key={screenKey} className="screen-motion" {...screenMotion}>

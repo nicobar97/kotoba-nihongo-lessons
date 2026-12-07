@@ -33,6 +33,16 @@ test.beforeEach(async ({ page }) => {
   await startFresh(page);
 });
 
+test('shows the portfolio landing and its interactive study preview', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByRole('heading', { name: /Ho messo i miei appunti di giapponese/ })).toBeVisible();
+  await page.getByRole('tab', { name: 'Esercitati' }).click();
+  await page.getByRole('button', { name: 'おはようございます' }).click();
+  await expect(page.getByText('Giusto.', { exact: true })).toBeVisible();
+  await page.getByRole('link', { name: 'Apri il quaderno' }).click();
+  await expect(page).toHaveURL(/\/study$/);
+});
+
 test('proposes cards in lesson order and moves the group into exercise', async ({ page }) => {
   await createGroup(page);
   const lessonNumbers = [];
