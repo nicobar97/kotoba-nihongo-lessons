@@ -1,6 +1,7 @@
 # Keep the deployment repository limited to the study app and the lesson notes
 *
 !.gitignore
+!AGENTS.md
 !README.md
 !index.html
 !favicon.svg

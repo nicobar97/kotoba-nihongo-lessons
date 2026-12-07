@@ -4,7 +4,7 @@ async function startFresh(page) {
   await page.goto('/study');
   await page.evaluate(() => localStorage.clear());
   await page.reload();
-  await expect(page.getByRole('heading', { name: 'Comincia con un piccolo gruppo.' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Crea un gruppo di schede.' })).toBeVisible();
 }
 
 async function chooseFiveItems(page) {
@@ -16,8 +16,8 @@ async function chooseFiveItems(page) {
 
 async function createGroup(page) {
   await chooseFiveItems(page);
-  await page.getByRole('button', { name: 'Crea il tuo primo gruppo' }).click();
-  await expect(page.getByText('Il tuo gruppo · 1 di 5')).toBeVisible();
+  await page.getByRole('button', { name: 'Crea gruppo' }).click();
+  await expect(page.getByText('Gruppo · 1 di 5')).toBeVisible();
 }
 
 async function moveToExercise(page) {
@@ -53,13 +53,13 @@ test('restores the current study item after a page refresh', async ({ page }) =>
   await createGroup(page);
   const firstJapanese = await page.locator('.review-answer strong').innerText();
   await page.getByRole('button', { name: 'Prossimo elemento' }).click();
-  await expect(page.getByText('Il tuo gruppo · 2 di 5')).toBeVisible();
+  await expect(page.getByText('Gruppo · 2 di 5')).toBeVisible();
   await expect(page.locator('.review-answer strong')).not.toHaveText(firstJapanese);
   const japanese = await page.locator('.review-answer strong').innerText();
 
   await page.reload();
 
-  await expect(page.getByText('Il tuo gruppo · 2 di 5')).toBeVisible();
+  await expect(page.getByText('Gruppo · 2 di 5')).toBeVisible();
   await expect(page.locator('.review-answer strong')).toHaveText(japanese);
 });
 
@@ -92,7 +92,7 @@ test('exports and imports the current session as Base64', async ({ page }) => {
   await createGroup(page);
   const firstJapanese = await page.locator('.review-answer strong').innerText();
   await page.getByRole('button', { name: 'Prossimo elemento' }).click();
-  await expect(page.getByText('Il tuo gruppo · 2 di 5')).toBeVisible();
+  await expect(page.getByText('Gruppo · 2 di 5')).toBeVisible();
   const japanese = page.locator('.review-answer strong');
   await expect(japanese).not.toHaveText(firstJapanese);
   const expectedJapanese = await japanese.innerText();
@@ -113,7 +113,7 @@ test('exports and imports the current session as Base64', async ({ page }) => {
   await page.getByRole('textbox', { name: 'Codice da importare' }).fill(code);
   await page.getByRole('button', { name: 'Importa sessione' }).click();
   await expect(page).toHaveURL(/\/study\/session$/);
-  await expect(page.getByText('Il tuo gruppo · 2 di 5')).toBeVisible();
+  await expect(page.getByText('Gruppo · 2 di 5')).toBeVisible();
   await expect(page.locator('.review-answer strong')).toHaveText(expectedJapanese);
 });
 
@@ -132,7 +132,7 @@ test('resets the learning journey after confirmation and preserves practice size
   await page.getByRole('button', { name: 'Conferma reset' }).click();
 
   await expect(page).toHaveURL(/\/study$/);
-  await expect(page.getByRole('heading', { name: 'Comincia con un piccolo gruppo.' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Crea un gruppo di schede.' })).toBeVisible();
   await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('kotoba-learning-v1') || 'null')))
     .toMatchObject({ deck: [], phase: 'empty' });
   await expect.poll(() => page.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('kotoba-progress-v2') || '{}')).length)).toBe(0);

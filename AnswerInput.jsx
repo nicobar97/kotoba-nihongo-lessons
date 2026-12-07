@@ -13,15 +13,15 @@ export default function AnswerInput({value,onChange,onSubmit,disabled=false,choi
   useEffect(()=>()=>{try{recognitionRef.current?.abort()}catch{}},[]);
 
   function startVoice(){
-    if(!SpeechRecognition){setMessage('La dettatura non è disponibile qui. Puoi usare la tastiera kana.');return}
+    if(!SpeechRecognition){setMessage('Dettatura non disponibile. Usa la tastiera kana.');return}
     setMessage('');
     try{
       const recognition=new SpeechRecognition();recognition.lang='ja-JP';recognition.interimResults=true;recognition.continuous=false;recognitionRef.current=recognition;baseValue.current=value;
       let finalText='';recognition.onstart=()=>setListening(true);
       recognition.onresult=(event)=>{let interim='';for(let i=event.resultIndex;i<event.results.length;i++){const text=event.results[i][0]?.transcript||'';if(event.results[i].isFinal)finalText+=text;else interim+=text}onChange([baseValue.current,finalText,interim].filter(Boolean).join(' ').trim())};
-      recognition.onerror=(event)=>{setListening(false);setMessage(event.error==='not-allowed'||event.error==='service-not-allowed'?'Consenti il microfono nelle impostazioni del browser, oppure usa la tastiera kana.':'Dettatura interrotta. Puoi riprovare o continuare a digitare.')};
+      recognition.onerror=(event)=>{setListening(false);setMessage(event.error==='not-allowed'||event.error==='service-not-allowed'?'Microfono bloccato. Consenti l’accesso o usa la tastiera kana.':'Dettatura interrotta. Riprova o usa la tastiera.')};
       recognition.onend=()=>{setListening(false);recognitionRef.current=null};recognition.start();
-    }catch{setListening(false);setMessage('Non riesco ad avviare il microfono. Puoi continuare con la tastiera kana.')}
+    }catch{setListening(false);setMessage('Microfono non disponibile. Usa la tastiera kana.')}
   }
   function addKana(kana){onChange(value+kana);setMessage('')}
   function submit(e){e?.preventDefault();if(!disabled&&value.trim())onSubmit()}
@@ -36,7 +36,7 @@ export default function AnswerInput({value,onChange,onSubmit,disabled=false,choi
         <label className="answer-input-label" htmlFor="japanese-answer"><Keyboard size={15}/> Componi la risposta</label>
         <div className="answer-input-row"><input id="japanese-answer" value={value} onChange={e=>{onChange(e.target.value);setMessage('')}} placeholder="Tocca i kana qui sotto…" lang="ja" autoComplete="off" disabled={disabled}/><button type="button" className={'voice-button '+(listening?'is-listening':'')} onClick={listening?()=>recognitionRef.current?.stop():startVoice} disabled={disabled} aria-label={listening?'Ferma dettatura':'Detta la risposta'} title={SpeechRecognition?'Dettatura giapponese':'Dettatura non disponibile'}>{listening?<MicOff size={17}/>:<Mic size={17}/>}<span>{listening?'Ferma':'Voce'}</span></button><button type="submit" className="answer-submit" disabled={disabled||!value.trim()}><Send size={16}/><span>Controlla</span></button></div>
         <div className="kana-keyboard" aria-label="Tastiera hiragana">{kanaRows.map((row,index)=><div className="kana-row" key={index}>{[...row].map(kana=><button type="button" key={kana} lang="ja" disabled={disabled} onClick={()=>addKana(kana)}>{kana}</button>)}</div>)}<div className="kana-row kana-tools"><button type="button" onClick={()=>addKana(' ')}>Spazio</button><button type="button" onClick={()=>onChange(value.slice(0,-1))}>⌫</button><button type="button" onClick={()=>onChange('')}>Cancella</button></div></div>
-        <div className="answer-input-hint" aria-live="polite">{message||'Tocca i caratteri per comporre la risposta; puoi anche usare il microfono o la tastiera giapponese del dispositivo.'}</div>
+        <div className="answer-input-hint" aria-live="polite">{message||'Usa i kana qui sotto o digita con la tastiera giapponese del dispositivo.'}</div>
       </form>
     </>}
   </section>
