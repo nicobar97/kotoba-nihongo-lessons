@@ -3,36 +3,38 @@ import { ArrowDown, ArrowRight, BookOpen, Check, Code2, PenLine } from 'lucide-r
 import { Link } from 'react-router-dom';
 
 const demoCards = [
-  { italian: 'Buongiorno', japanese: 'おはようございます', options: ['こんばんは', 'おはようございます', 'こんにちは'] },
-  { italian: 'Grazie', japanese: 'ありがとう', options: ['すみません', 'ありがとう', 'おはよう'] },
-  { italian: 'Acqua', japanese: '水', options: ['水', '本', '人'] },
+  { italian: 'Buongiorno', japanese: 'おはようございます', options: ['こんばんは', 'おはようございます', 'こんにちは', 'ありがとう'] },
+  { italian: 'Grazie', japanese: 'ありがとう', options: ['すみません', 'ありがとう', 'おはよう', 'ください'] },
+  { italian: 'Acqua', japanese: '水', options: ['水', '本', '人', '山'] },
 ];
 
-function LivePreview() {
-  const [mode, setMode] = useState('study');
+function StudyPreview() {
+  const [cardIndex, setCardIndex] = useState(0);
+  const card = demoCards[cardIndex];
+  return <section className="landing-demo" aria-label="Anteprima di Studio">
+    <div className="landing-demo-top"><span className="landing-demo-mark"><BookOpen size={17}/></span><span><b>Kotoba</b><small>Studio</small></span><i>01 · STUDIO</i></div>
+    <div className="landing-demo-content">
+      <span className="landing-demo-eyebrow">ITALIANO</span>
+      <p className="landing-demo-question" lang="it">{card.italian}</p>
+      <div className="landing-demo-answer"><span>GIAPPONESE</span><b lang="ja">{card.japanese}</b></div>
+      <button className="landing-demo-next" onClick={() => setCardIndex((current) => (current + 1) % demoCards.length)}>Altra scheda <ArrowRight size={15}/></button>
+    </div>
+  </section>;
+}
+
+function ExercisePreview() {
   const [cardIndex, setCardIndex] = useState(0);
   const [answer, setAnswer] = useState('');
   const card = demoCards[cardIndex];
-
   function nextCard() {
     setCardIndex((current) => (current + 1) % demoCards.length);
     setAnswer('');
   }
-
-  return <section className="landing-demo" aria-label="Anteprima interattiva di Kotoba">
-    <div className="landing-demo-top"><span className="landing-demo-mark">言</span><span><b>Kotoba</b><small>{mode === 'study' ? 'Studio' : 'Esercitati'}</small></span><i>ANTEPRIMA</i></div>
-    <div className="landing-demo-tabs" role="tablist" aria-label="Modalità di anteprima">
-      <button role="tab" aria-selected={mode === 'study'} className={mode === 'study' ? 'active' : ''} onClick={() => { setMode('study'); setAnswer(''); }}><BookOpen size={15}/> Studia</button>
-      <button role="tab" aria-selected={mode === 'exercise'} className={mode === 'exercise' ? 'active' : ''} onClick={() => { setMode('exercise'); setAnswer(''); }}><PenLine size={15}/> Esercitati</button>
-    </div>
-    {mode === 'study' ? <div className="landing-demo-content">
-      <span className="landing-demo-eyebrow">ITALIANO</span>
-      <h3>{card.ital}</h3>
-      <div className="landing-demo-answer"><span>GIAPPONESE</span><b lang="ja">{card.japanese}</b></div>
-      <button className="landing-demo-next" onClick={nextCard}>Altra scheda <ArrowRight size={15}/></button>
-    </div> : <div className="landing-demo-content">
-      <span className="landing-demo-eyebrow">COME SI DICE?</span>
-      <h3>{card.ital}</h3>
+  return <section className="landing-demo" aria-label="Anteprima di Esercitati">
+    <div className="landing-demo-top"><span className="landing-demo-mark"><PenLine size={17}/></span><span><b>Kotoba</b><small>Esercitati</small></span><i>02 · ESERCIZIO</i></div>
+    <div className="landing-demo-content">
+      <span className="landing-demo-eyebrow">COME SI DICE IN GIAPPONESE?</span>
+      <p className="landing-demo-question" lang="it">{card.italian}</p>
       <div className="landing-demo-options">{card.options.map((option) => {
         const selected = answer === option;
         const correct = option === card.japanese;
@@ -42,8 +44,7 @@ function LivePreview() {
       })}</div>
       <div className="landing-demo-result" aria-live="polite">{answer ? answer === card.japanese ? 'Giusto.' : `La risposta è ${card.japanese}.` : 'Scegli una risposta.'}</div>
       {answer&&<button className="landing-demo-next" onClick={nextCard}>Prova un’altra scheda <ArrowRight size={15}/></button>}
-    </div>}
-    <p className="landing-demo-caption">Prova le due modalità: i pulsanti funzionano.</p>
+    </div>
   </section>;
 }
 
@@ -53,6 +54,8 @@ export default function LandingPage({ theme, palette }) {
       <a className="portfolio-brand" href="#inizio" aria-label="Kotoba, inizio pagina"><span>言</span><b>Kotoba</b></a>
       <nav aria-label="Navigazione landing">
         <Link className="landing-home-link" to="/home" aria-current="page">Home</Link>
+        <a href="#studio-preview">Studio</a>
+        <a href="#exercise-preview">Esercitati</a>
         <a href="#come-funziona">Come funziona</a>
         <a href="https://github.com/nicobar97/nihongo-lesson-review" target="_blank" rel="noreferrer">GitHub <Code2 size={14}/></a>
         <Link className="landing-nav-cta" to="/study">Apri Kotoba <ArrowRight size={15}/></Link>
@@ -60,22 +63,28 @@ export default function LandingPage({ theme, palette }) {
     </header>
 
     <main className="portfolio-main" id="inizio">
-      <section className="portfolio-hero">
+      <section className="portfolio-hero" id="studio-preview">
         <div className="portfolio-hero-copy">
-          <span className="portfolio-kicker">UN QUADERNO DIGITALE DI GIAPPONESE</span>
-          <h1>Studia le basi del giapponese, una scheda alla volta.</h1>
-          <p>Kotoba raccoglie appunti, parole e grammatica in un percorso da leggere e ripassare. Puoi provare qui le due modalità e poi aprire il quaderno.</p>
+          <span className="portfolio-kicker">UN QUADERNO DI GIAPPONESE</span>
+          <h1>Comincia con こんにちは. Il resto lo trovi nel quaderno.</h1>
+          <p>Kotoba raccoglie appunti di lezione in schede da leggere e ripassare: parole, grammatica e frasi. Provale qui, poi entra nel quaderno.</p>
           <div className="portfolio-actions">
             <Link className="primary" to="/study"><BookOpen size={16}/> Apri il quaderno <ArrowRight size={16}/></Link>
             <a className="outline" href="https://github.com/nicobar97/nihongo-lesson-review" target="_blank" rel="noreferrer"><Code2 size={15}/> Vedi il codice</a>
           </div>
           <a className="portfolio-scroll" href="#come-funziona">Come funziona <ArrowDown size={14}/></a>
         </div>
-        <LivePreview/>
+        <StudyPreview/>
+      </section>
+
+      <section className="portfolio-exercise-showcase" id="exercise-preview">
+        <div className="portfolio-section-label"><span>02</span> ESERCITATI</div>
+        <div className="portfolio-exercise-copy"><h2>Una volta chiusa la scheda, prova a ricordare.</h2><p>Scegli la risposta corretta. Se non ti viene, apri la scrittura o usa i kana sullo schermo.</p></div>
+        <ExercisePreview/>
       </section>
 
       <section className="portfolio-how" id="come-funziona">
-        <div className="portfolio-section-label"><span>01</span> COME FUNZIONA</div>
+        <div className="portfolio-section-label"><span>03</span> COME FUNZIONA</div>
         <div className="portfolio-how-heading"><h2>Prima studi. Poi provi a ricordare.</h2><p>Un gruppo piccolo, sempre con le schede che hai appena visto.</p></div>
         <div className="portfolio-steps">
           <article className="portfolio-step">
@@ -93,7 +102,7 @@ export default function LandingPage({ theme, palette }) {
       </section>
 
       <section className="portfolio-repo">
-        <div><span className="portfolio-kicker">CODICE SORGENTE</span><h2>Vuoi vedere come l’ho costruito?</h2><p>Il progetto è su GitHub: appunti, schede e codice sono consultabili nel repository.</p></div>
+        <div><span className="portfolio-kicker">CODICE SORGENTE</span><h2>Vuoi vedere il codice?</h2><p>Appunti, schede e codice sono disponibili nel repository GitHub.</p></div>
         <a className="primary" href="https://github.com/nicobar97/nihongo-lesson-review" target="_blank" rel="noreferrer"><Code2 size={16}/> Apri il repository <ArrowRight size={16}/></a>
       </section>
 
