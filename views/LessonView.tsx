@@ -35,13 +35,6 @@ export default function LessonView({
         <span>
           APPUNTO {index + 1} / {lessons.length}
         </span>
-        <button
-          className="outline"
-          aria-pressed={hideTranslations}
-          onClick={onToggleTranslations}
-        >
-          {hideTranslations ? "Mostra le traduzioni" : "Nascondi le traduzioni"}
-        </button>
       </div>
       <m.div
         className="lesson-paper"
@@ -49,9 +42,18 @@ export default function LessonView({
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.22 }}
       >
-        <span className="eyebrow">
-          APPUNTI ORIGINALI · LEZIONE {String(lesson.n).padStart(2, "0")}
-        </span>
+        <div className="lesson-paper-header">
+          <span className="eyebrow">
+            APPUNTI ORIGINALI · LEZIONE {String(lesson.n).padStart(2, "0")}
+          </span>
+          <button
+            className="outline"
+            aria-pressed={hideTranslations}
+            onClick={onToggleTranslations}
+          >
+            {hideTranslations ? "Mostra le traduzioni" : "Nascondi le traduzioni"}
+          </button>
+        </div>
         <h1>{lesson.title}</h1>
         <p className="lesson-topics">{lesson.topics}</p>
         {headings.length > 1 && (

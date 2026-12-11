@@ -112,6 +112,7 @@ export function parseLessonMarkdown(
       i < lines.length &&
       lines[i]!.trim() &&
       !/^#{1,6}\s|^[-*]\s+|^>\s?|^[-*_]{3,}$/.test(lines[i]!.trim()) &&
+      !/^—\s+.+$/.test(lines[i]!.trim()) &&
       !(
         /^(.+?)\s+(?:—|–|=)\s+(.+)$/.test(lines[i]!.trim()) &&
         /[ぁ-ゟ゠-ヿ一-龯]/u.test(lines[i]!.trim().split(/\s+(?:—|–|=)\s+/)[0]!)
