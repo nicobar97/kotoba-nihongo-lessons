@@ -51,7 +51,7 @@ TRENTESIMA LEZIONE — 19.06.2026 (Spiegazione dettagliata)
 
 去年（きょねん）日本（にほん）に来（き）たとき、車（くるま）を運転（うんてん）しましたか？
 
-Quando sei venuto in Giappone l’anno scorso, hai guidato la macchina?
+— Quando sei venuto in Giappone l’anno scorso, hai guidato la macchina?
 
 Scomposizione:
 
@@ -70,7 +70,7 @@ X に来たとき、Y しましたか
 
 いいえ、車を運転しませんでした。
 
-No, non ho guidato.
+— No, non ho guidato.
 
 * 運転する = guidare
 * 運転しました = ho guidato
@@ -80,7 +80,7 @@ No, non ho guidato.
 
 まだ期間（きかん）は決（き）まってないですか？
 
-Il periodo non è ancora stato deciso?
+— Il periodo non è ancora stato deciso?
 
 Scomposizione:
 
@@ -96,7 +96,7 @@ Letteralmente:
 
 はい、３月（さんがつ）と４月（しがつ）に行（い）きます。
 
-Sì, andrò a marzo e aprile.
+— Sì, andrò a marzo e aprile.
 
 * ３月 = marzo
 * と = e
@@ -108,7 +108,7 @@ Sì, andrò a marzo e aprile.
 
 ４月は桜（さくら）がきれいですね。
 
-Ad aprile i ciliegi sono belli, vero?
+— Ad aprile i ciliegi sono belli, vero?
 
 Scomposizione:
 
@@ -123,7 +123,7 @@ Molto comune nelle conversazioni.
 
 去年桜を見（み）れませんでした。
 
-L’anno scorso non sono riuscito a vedere i ciliegi.
+— L’anno scorso non sono riuscito a vedere i ciliegi.
 
 Questa è la parte più importante della lezione.
 
@@ -146,7 +146,7 @@ Differenza importante
 
 見ませんでした
 
-Non ho guardato.
+— Non ho guardato.
 
 Esempio:
 テレビを見ませんでした。
@@ -156,7 +156,7 @@ Esempio:
 
 見れませんでした
 
-Non sono riuscito a vedere.
+— Non sono riuscito a vedere.
 
 Esempio:
 桜を見れませんでした。

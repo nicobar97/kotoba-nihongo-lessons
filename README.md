@@ -43,3 +43,5 @@ Le viste ricevono dati e callback, senza leggere direttamente lo storage. I cont
 ## Materiale
 
 `data/study-data.ts` contiene le schede e i metadati delle lezioni, tipizzati in `data/domain.ts`. `logic/curriculum.ts` associa le schede alle lezioni e alle fasi di apprendimento. Gli appunti completi in `data/lessons/` vengono inclusi nella build e consultati dalla sezione Lezioni. I gruppi seguono l’ordine della prima lezione in cui compare ogni scheda, con etichette relative di difficoltà. Le lezioni 15 e 26 sono checkpoint di esercizi senza nuovi contenuti. Progressi e sessione restano nel browser corrente; da **Impostazioni → Esporta / importa dati** si possono trasferire con un codice Base64 non cifrato o azzerare il percorso.
+
+Per rendere una traduzione controllabile da **Mostra/Nascondi le traduzioni**, negli appunti si può scrivere `日本語 — italiano` sulla stessa riga oppure `— italiano` su una riga separata. Il secondo formato è utile quando la frase giapponese va a capo o ha una spiegazione più articolata.

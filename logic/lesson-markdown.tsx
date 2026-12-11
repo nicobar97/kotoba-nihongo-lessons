@@ -45,6 +45,24 @@ export function parseLessonMarkdown(
       i++;
       continue;
     }
+    const standaloneTranslation = t.match(/^—\s+(.+)$/);
+    if (standaloneTranslation) {
+      blocks.push(
+        <p
+          key={`translation-${i}`}
+          className="note-translation note-translation-block"
+          aria-hidden={hideTranslations}
+        >
+          {hideTranslations ? (
+            <span className="translation-hidden">••••••</span>
+          ) : (
+            inlineText(standaloneTranslation[1]!, `translation-${i}`)
+          )}
+        </p>,
+      );
+      i++;
+      continue;
+    }
     if (/^[-*]\s+/.test(t)) {
       const items = [];
       while (i < lines.length && /^\s*[-*]\s+/.test(lines[i]!)) {

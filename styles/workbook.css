@@ -118,6 +118,7 @@
 .note-entry{display:flex;align-items:baseline;justify-content:space-between;gap:18px;padding:8px 12px;margin:7px 0!important;border:1px solid var(--border);border-radius:9px;background:var(--surface-2)}
 .note-entry [lang="ja"]{font:500 1.08em 'Noto Sans JP',sans-serif}
 .note-translation{color:var(--muted);text-align:right}
+.note-translation-block{margin:0 0 12px!important;text-align:left}
 .note-translation.is-hidden{color:var(--accent-text);font-size:.82em;letter-spacing:.04em}
 .lesson-pagination{display:flex;justify-content:space-between;gap:12px;margin-top:35px;padding-top:18px;border-top:1px solid var(--border)}
 .lesson-pagination button{min-height:44px}
